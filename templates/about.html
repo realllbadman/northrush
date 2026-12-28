@@ -30,7 +30,7 @@
         </div>
         <div class="value-card reveal">
           <h3>A person answers</h3>
-          <p>Call or text {% if BUSINESS.phone %}<a href="tel:{{ BUSINESS.phone_href }}">{{ BUSINESS.phone }}</a>{% else %}us{% endif %} during {{ BUSINESS.hours }} and you'll get someone who has hunted out of the blinds we sell. Text us photos of your setup and we'll tell you what fits.</p>
+          <p>Message us on WhatsApp{% if BUSINESS.phone %} at <a href="{{ whatsapp_url() }}" target="_blank" rel="noopener">{{ BUSINESS.phone }}</a>{% endif %} during {{ BUSINESS.hours }} and you'll get someone who has hunted out of the blinds we sell. Send us photos of your setup on WhatsApp and we'll tell you what fits.</p>
         </div>
       </div>
 

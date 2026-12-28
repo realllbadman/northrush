@@ -60,7 +60,7 @@ def enforce_rate_limit(request: Request) -> None:
         log.warning("rate limited %s (%d in window)", ip, len(hits))
         raise HTTPException(
             status_code=429,
-            detail="Too many requests. Please call us instead — we'll sort it out faster.",
+            detail="Too many requests. Please message us on WhatsApp instead — we'll sort it out faster.",
             headers={"Retry-After": str(max(retry, 1))},
         )
     hits.append(now)

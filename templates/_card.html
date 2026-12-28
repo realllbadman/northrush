@@ -35,7 +35,7 @@
               data-image="{{ p.image }}">Add to Cart</button>
       <a class="btn btn--ghost btn--sm" href="/products/{{ p.slug }}">Details</a>
     </div>
-    {% if BUSINESS.phone %}{{ product_contact(BUSINESS) }}{% endif %}
+    {% if BUSINESS.phone %}{{ product_contact(BUSINESS, product=p) }}{% endif %}
   </div>
 </article>
 {% endmacro %}

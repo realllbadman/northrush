@@ -27,7 +27,8 @@ SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "").replace(" ", "")
 OWNER_EMAIL = os.getenv("OWNER_EMAIL", SMTP_USER)
 
 BUSINESS_NAME = os.getenv("BUSINESS_NAME", "NorthRush Outdoors")
-BUSINESS_PHONE = os.getenv("OWNER_PHONE", "")
+# WhatsApp-only business number (backend/contact.py): never "call or text".
+from backend.contact import WHATSAPP_DISPLAY, WHATSAPP_URL  # noqa: E402
 BUSINESS_EMAIL = os.getenv("BUSINESS_EMAIL", OWNER_EMAIL)
 BUSINESS_HOURS = os.getenv("BUSINESS_HOURS", "Mon-Sat 8am-6pm CT")
 
@@ -167,7 +168,8 @@ def _divider() -> str:
 def _shell(kicker, headline, hero_label, hero_value, sections_html, preheader,
            footer_note="Automated notification from your storefront. Reply to this email to answer the customer directly.") -> str:
     """Wrap content in the branded header/footer chrome."""
-    phone_line = f' &middot; Call or text {_esc(BUSINESS_PHONE)}' if BUSINESS_PHONE else ""
+    phone_line = (f' &middot; WhatsApp <a href="{WHATSAPP_URL}" style="color:#9fb5a8;">'
+                  f'{_esc(WHATSAPP_DISPLAY)}</a> (messages only)') if WHATSAPP_URL else ""
     return f"""<!doctype html>
 <html>
 <head>
@@ -485,7 +487,7 @@ def format_customer_inquiry(inq) -> str:
               "(Final freight is confirmed before any payment.)", ""]
     if inq.address:
         lines += [f"Delivering to: {inq.address}, {inq.city}, {inq.state} {inq.zip}", ""]
-    lines += [f"Questions? Call or text us on {BUSINESS_PHONE}" if BUSINESS_PHONE else "",
+    lines += [f"Questions? Message us on WhatsApp: {WHATSAPP_DISPLAY} ({WHATSAPP_URL})" if WHATSAPP_URL else "",
               f"{BUSINESS_NAME} · {BUSINESS_HOURS}"]
     return "\n".join(l for l in lines if l)
 
@@ -572,7 +574,7 @@ def format_customer_booking(bk) -> str:
         f"  {bk.details or '(no details)'}",
         "",
         f"Product of interest: {bk.product_interest}" if bk.product_interest else "",
-        f"Need us sooner? Call or text us on {BUSINESS_PHONE}" if BUSINESS_PHONE else "",
+        f"Need us sooner? Message us on WhatsApp: {WHATSAPP_DISPLAY} ({WHATSAPP_URL})" if WHATSAPP_URL else "",
         f"{BUSINESS_NAME} · {BUSINESS_HOURS}",
     ] if l)
 

@@ -494,7 +494,7 @@
         if (data.message) $("#co-success-msg").textContent = data.message;
         success.scrollIntoView({ behavior: "smooth", block: "center" });
       }).catch(function () {
-        toast("Something went wrong — please try again or call us");
+        toast("Something went wrong — please try again or message us on WhatsApp");
         btn.disabled = false;
         btn.textContent = "Submit Order Request";
       });
@@ -542,7 +542,7 @@
         btn.disabled = false;
         btn.textContent = orig;
       }).catch(function () {
-        toast("Something went wrong — please try again or call us");
+        toast("Something went wrong — please try again or message us on WhatsApp");
         btn.disabled = false;
         btn.textContent = orig;
       });

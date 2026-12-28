@@ -1,4 +1,4 @@
-{% from "_contact.html" import call_link, text_link, call_or_text %}
+{% from "_contact.html" import wa_link, wa_note %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -46,7 +46,7 @@
       <span>Ships to all 50 states</span>
       {% if BUSINESS.phone %}
       <span class="promo-sep" aria-hidden="true">·</span>
-      {{ call_link(BUSINESS) }}
+      {{ wa_link(BUSINESS) }}
       {% endif %}
     </div>
   </div>
@@ -190,8 +190,7 @@
         <h3 class="site-footer__contact-h">Get in touch</h3>
         <ul class="site-footer__contact">
           {% if BUSINESS.phone %}
-          <li>{{ call_link(BUSINESS) }}</li>
-          <li>{{ text_link(BUSINESS, show_number=True) }}</li>
+          <li class="site-footer__wa">{{ wa_link(BUSINESS) }}{{ wa_note() }}</li>
           {% endif %}
           {% if BUSINESS.email %}<li><a href="mailto:{{ BUSINESS.email }}">{{ BUSINESS.email }}</a></li>{% endif %}
           {% if BUSINESS.address %}<li>{{ BUSINESS.address }}</li>{% endif %}

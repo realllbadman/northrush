@@ -82,8 +82,8 @@
 
         {% if BUSINESS.phone %}
         <div class="pdp__contact reveal">
-          {{ product_contact(BUSINESS, compact=False) }}
-          <span class="pdp__contact-note">Questions on freight, lead time or fit? Call or text — we answer during {{ BUSINESS.hours }}.</span>
+          {{ product_contact(BUSINESS, product=product, compact=False) }}
+          <span class="pdp__contact-note">Questions on freight, lead time or fit? Message us on WhatsApp — we answer during {{ BUSINESS.hours }}. Messages only, no calls.</span>
         </div>
         {% endif %}
 

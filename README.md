@@ -30,10 +30,10 @@ orders, and never overrides products managed in `/admin`).
 | --- | --- |
 | `SMTP_USER` / `SMTP_PASSWORD` | Gmail + app password (spaces are stripped automatically) |
 | `OWNER_EMAIL` | Where order/booking notifications go |
-| `BUSINESS_NAME/EMAIL/ADDRESS`, `OWNER_PHONE`, `BUSINESS_HOURS` | Shown in header/footer/contact |
+| `BUSINESS_NAME/EMAIL/ADDRESS`, `BUSINESS_HOURS` | Shown in header/footer/contact |
 | `ADMIN_USERNAME` / `ADMIN_PASSWORD` | Login for `/admin` (changing the password signs every session out) |
 | `DATABASE_URL` | Defaults to `sqlite:///./northrush.db` |
-| `BUSINESS_WHATSAPP` | Digits only; blank hides the WhatsApp links |
+| `WHATSAPP_NUMBER` | The business number, which is **WhatsApp-only** (no calls/SMS): every link opens wa.me. Defaults to the current number in `backend/contact.py` |
 | `SMARTSUPP_KEY` | Live-chat site key; **blank disables the widget** (keep it blank in dev) |
 | `SITE_URL` | Public origin for canonical/OG tags and the sitemap; falls back to the request host |
 

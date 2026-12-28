@@ -1,7 +1,6 @@
 """NorthRush Outdoors — FastAPI app: lifespan seeding, Jinja env, page routes."""
 import logging
 import os
-import re
 import struct
 from html import escape
 from contextlib import asynccontextmanager
@@ -20,7 +19,7 @@ from sqlalchemy.orm import Session
 
 load_dotenv()
 
-from backend import pricing  # noqa: E402
+from backend import contact, pricing  # noqa: E402
 from backend.database import Base, SessionLocal, engine, get_db  # noqa: E402
 from backend.models import Product  # noqa: E402
 from backend.routes import admin, bookings, inquiries  # noqa: E402
@@ -37,7 +36,7 @@ log = logging.getLogger("northrush")
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-ASSET_VERSION = "11"  # bump on every CSS/JS change
+ASSET_VERSION = "13"  # bump on every CSS/JS change
 
 # Smartsupp live chat. Public site key — blank it to disable the widget
 # (kept out of dev/test that way).
@@ -82,9 +81,6 @@ SITE_URL = os.getenv("SITE_URL", "").rstrip("/")
 def site_url(request: Request) -> str:
     return SITE_URL or str(request.base_url).rstrip("/")
 
-_PHONE = os.getenv("OWNER_PHONE", "").strip()
-_PHONE_HREF = ("+" if _PHONE.startswith("+") else "") + re.sub(r"\D", "", _PHONE)
-
 # The storefront presents itself as trading since this year.
 try:
     FOUNDED_YEAR = int(os.getenv("FOUNDED_YEAR", "2019"))
@@ -94,9 +90,9 @@ except ValueError:
 BUSINESS = {
     "name": os.getenv("BUSINESS_NAME", "NorthRush Outdoors"),
     "email": os.getenv("BUSINESS_EMAIL", os.getenv("OWNER_EMAIL", "")),
-    "phone": _PHONE,
-    # Dial-safe form for tel: and sms: — digits only, leading + kept.
-    "phone_href": _PHONE_HREF,
+    # The business number is WhatsApp-only (see backend/contact.py); templates
+    # link it with whatsapp_url(), never tel: or sms:.
+    "phone": contact.WHATSAPP_DISPLAY,
     "address": os.getenv("BUSINESS_ADDRESS", ""),
     "hours": os.getenv("BUSINESS_HOURS", "Mon–Sat 8am–6pm CT"),
     # Shipping rules live in backend/pricing.py; these are for templates.
@@ -301,6 +297,7 @@ _env.globals.update(
     GOOGLE_ADS_ID=GOOGLE_ADS_ID,
     GOOGLE_ADS_SEND_TO=GOOGLE_ADS_SEND_TO,
     current_year=datetime.now().year,
+    whatsapp_url=contact.whatsapp_url,
     img_url=img_url,
     img_is_portrait=img_is_portrait,
     img_size_attrs=img_size_attrs,
